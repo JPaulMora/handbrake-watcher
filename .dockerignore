@@ -1,0 +1,9 @@
+.git
+.gitignore
+config
+watches
+output
+storage
+trash
+*.md
+!README.md

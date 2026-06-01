@@ -1,0 +1,10 @@
+#!/bin/bash
+
+set -u
+
+if [ -f /config/watch-workflows.env ]; then
+    # shellcheck disable=SC1091
+    . /config/watch-workflows.env
+fi
+
+exec /etc/services.d/autovideoconverter/run.upstream "$@"

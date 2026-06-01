@@ -1,0 +1,26 @@
+services:
+  handbrake-watcher:
+    build: .
+    image: handbrake-watcher:local
+    container_name: handbrake-watcher
+    restart: unless-stopped
+    ports:
+      - "5800:5800"
+    environment:
+      TZ: America/Chicago
+      USER_ID: 1000
+      GROUP_ID: 1000
+      AUTOMATED_CONVERSION_FORMAT: mkv
+      AUTOMATED_CONVERSION_KEEP_SOURCE: "1"
+      # WATCH_PRESET_DELIMITER: "__"
+      # WATCH_MAX_FOLDERS: 20
+      # WATCH_VALIDATE_PRESETS: 1
+    volumes:
+      - ./config:/config:rw
+      - ./watches:/watches:rw
+      - ./output:/output:rw
+      - ./storage:/storage:ro
+      - ./trash:/trash:rw
+    devices:
+      # Optional: enable Intel QSV / AMD VAAPI hardware encoding
+      # - /dev/dri:/dev/dri
