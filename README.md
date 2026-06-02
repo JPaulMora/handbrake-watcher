@@ -2,6 +2,8 @@
 
 A thin Docker image on top of [jlesage/handbrake](https://github.com/jlesage/docker-handbrake) that watches multiple workflow folders and selects the HandBrake preset from each folder name—no per-folder environment variables.
 
+Licensed under the [MIT License](LICENSE).
+
 ## How it works
 
 1. Mount a single parent directory at `/watches`.
